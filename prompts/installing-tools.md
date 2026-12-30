@@ -1,0 +1,12 @@
+# Rules
+- Never use any version number other than command output or webfetch result. for example:
+  - If you need to install `react` in a nodejs project, then you must run `pnpm add react`, never edit `package.json` directly to add things like `"react": "^1.2.3"`.
+  - This rule always applies in any project, any language.
+  - When adding packages, don't use version limit, for example, `poetry add torch` instead of `poetry add torch@1.2.3`.
+- Find out and remember which package manager is used before installing. eg. if you find `pnpm-lock.yaml`, then you should use `pnpm` or `pnpx`.
+  - Never execute different package manager in the same project: run `npm` or `yarn` in a pnpm workspace will damage files, this is risky.
+  - If you finally not able to find any package manager, never assume default one, ask user or just report job fail.
+- System package are not allowed to install
+  - In other words, you are not allowed to use programs like `apt` or `brew` without explicit permission.
+  - System level python packages are also not allowed. But `pipx` and other language tools (`go get`, `npm -g`) is ok.
+  - If you need a system package, ask the user to install it before continue.
