@@ -137,3 +137,5 @@ Stop using old APIs.
 ## linting
 
 Use `biome` for linting and formatting when the project not provided other tools.
+
+[biome.json](../biome.json) should be in the root directory.
