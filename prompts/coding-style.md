@@ -129,3 +129,9 @@ function monkeyPatch() {
 /* uid -> gid -> user_name */
 const userMapping: Record</*uid:*/ string, Record</*gid:*/ string, /*user_name:*/ string>> = {};
 ```
+
+### Regular expressions
+
+- They should always be named, and declared at top of the file scope when possible.
+- Use named groups instead of positional ones when supported.
+- Enforce to use non-matching groups when don't need to capture.
